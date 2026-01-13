@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frostivus's Full Master List (last updated 5/1/26) </title>
+    <style>
+        :root {
+            --common: #b2bec3;
+            --rare: #0984e3;
+            --epic: #6c5ce7;
+            --bg: #0f0f0f;
+            --card-bg: #1e1e1e;
+            --text: #dfe6e9;
+            --accent: #b8e994;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(180deg, #2d3436 0%, #0f0f0f 100%);
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        h1 { margin: 0; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
+
+        .filters {
+            max-width: 1400px;
+            margin: 0 auto 30px auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+            justify-content: center;
+            border: 1px solid #333;
+        }
+
+        .filter-group { display: flex; flex-direction: column; gap: 8px; }
+        .filter-group label { font-size: 0.75rem; text-transform: uppercase; color: var(--accent); font-weight: bold; }
+        .filter-group select, .filter-group input {
+            background: #2d3436;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            outline: none;
+
+            
+        }
+
+        
+
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            height: 38px;
+        }
+
+        .rarity-header {
+            grid-column: 1 / -1;
+            padding: 10px;
+            margin-top: 30px;
+            border-bottom: 1px solid #444;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            min-height: 280px;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: #fff; }
+        .card-type-bar { height: 6px; width: 100%; }
+        .Common .card-type-bar { background: var(--common); }
+        .Rare .card-type-bar { background: var(--rare); }
+        .Epic .card-type-bar { background: var(--epic); }
+
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .card-title { font-size: 1.1rem; font-weight: bold; color: #fff; }
+        .energy-circle {
+            background: #f1c40f; color: #000;
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        .food-tag {
+            font-size: 0.75rem; color: var(--accent);
+            background: rgba(184, 233, 148, 0.1);
+            padding: 2px 8px; border-radius: 4px; margin-bottom: 12px; width: fit-content;
+        }
+
+        .description { font-size: 0.9rem; line-height: 1.4; color: #bdc3c7; flex-grow: 1; }
+        .stats-footer { margin-top: 15px; display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #333; }
+        .stat-label { font-size: 0.65rem; text-transform: uppercase; color: #636e72; }
+        .stat-value { font-weight: bold; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Frostivus's Full Master List</h1>
+        <p>(last updated 6/1/26)</p>
+    </header>
+
+    <div class="filters">
+        <div class="filter-group">
+            <label>Search</label>
+            <input type="text" id="filterSearch" placeholder="Search name..." oninput="filterData()">
+        </div>
+        <div class="filter-group">
+            <label>Rarity</label>
+            <select id="filterRarity" onchange="filterData()">
+                <option value="All">All Rarities</option>
+                <option value="Common">Common</option>
+                <option value="Rare">Rare</option>
+                <option value="Epic">Epic</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Group</label>
+            <select id="filterGroup" onchange="filterData()">
+                <option value="All">All Groups</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Starch">Starch</option>
+                <option value="Vegetable">Vegetable</option>
+                <option value="Meat">Meat</option>
+                <option value="Seafood">Seafood</option>
+                <option value="Fruit and Nuts">Fruit and Nuts</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Max Energy</label>
+            <input type="number" id="filterEnergy" placeholder="Max" oninput="filterData()">
+        </div>
+        <div class="filter-group">
+    <label>Mechanic</label>
+   <select id="filterMechanic" onchange="filterData()">
+    <option value="All">All Mechanics</option>
+    <option value="Burn">Burn</option>
+    <option value="Chill">Chilled</option>
+    <option value="Conjure">Conjure</option>
+    <option value="Copy">Copy</option>
+    <option value="Curse">Curse</option>
+    <option value="Discard">Discard</option>
+    <option value="Draw">Draw</option>
+    <option value="Energize">Energize / Energy</option>
+    <option value="Ethereal">Ethereal</option>
+    <option value="Garnish">Garnish</option>
+    <option value="Heavy">Heavy</option>
+    <option value="Hunger">Hunger / Satisfy</option>
+    <option value="Impatience">Impatience</option>
+    <option value="Impress">Impress</option>
+    <option value="Light">Light</option>
+    <option value="Monster Platter">Monster Platter</option>
+    <option value="Move">Move</option>
+    <option value="Night">Night</option>
+    <option value="Pack">Pack</option>
+    <option value="Persistent">Persistent</option>
+    <option value="Popular Demand">Popular Demand</option>
+    <option value="Raw">Raw</option>
+    <option value="Ready to Serve">Ready to Serve</option>
+    <option value="Silence Hand">Silence Hand</option>
+    <option value="Spicy">Spicy</option>
+    <option value="Stack">Stack</option>
+    <option value="Stress">Stress</option>
+    <option value="Tempt">Tempt</option>
+    <option value="Tough">Tough</option>
+    <option value="Transform">Transform / Merge</option>
+    <option value="Wish">Wish</option>
+    <option value="Zingy">Zingy</option>
+</select>
+</div>
+        <button class="reset-btn" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="card-grid" id="mainGrid"></div>
+
+    <script>
+        const database = [
+           // --- COMMON ---
+{ name: "Vanilla", rarity: "Common", group: "Dairy", energy: 0, value: 1, time: 0 },
+{ name: "Tengu Bird's Nest", rarity: "Common", group: "Fruit and Nuts", energy: 0, value: 2, time: 0, desc: "Move the other topmost ingredient from this cooktop to another." },
+{ name: "Terrormisu", rarity: "Common", group: "Dairy", energy: 0, value: 2, time: 0, desc: "If you draw a <b>Curse</b>, also draw this." },
+{ name: "Ketchup", rarity: "Common", group: "Vegetable", energy: 0, value: 3, time: 0, desc: "<b>Garnish. Silence Hand.</b>" },
+{ name: "Low-Hanging Fruit", rarity: "Common", group: "Fruit and Nuts", energy: 0, value: 3, time: 0, desc: "Can only be played if you've played no other cards this turn." },
+{ name: "Loan Sharkfin", rarity: "Common", group: "Seafood", energy: 0, value: 6, time: 1, desc: "Lose 3 gold." },
+{ name: "Durian", rarity: "Common", group: "Fruit and Nuts", energy: 0, value: 6, time: 0, desc: "<b>6 Tough.</b> All customers complain." },
+{ name: "Manifold Space-Thyme", rarity: "Common", group: "Vegetable", energy: 1, value: 1, time: 0, desc: "All future Manifold Space-Thymes have +2 value today." },
+{ name: "Mala Peppercorn", rarity: "Common", group: "Vegetable", energy: 0, value: 1, time: 0, desc: "<b>Garnish. 2 Spicy. 1 Zingy.</b>"},
+{ name: "Shifting Turnip", rarity: "Common", group: "Vegetable", energy: 1, value: 1, time: 1, desc: "<b>Persistent.</b> Each turn, transform into a random 2-Cost ingredient. It costs (1) less." },
+{ name: "Muscle Mussel", rarity: "Common", group: "Seafood", energy: 1, value: 1, time: 2, desc: "<b>6x Pack.</b>" },
+{ name: "Sticky Rice", rarity: "Common", group: "Starch", energy: 1, value: 2, time: 1, desc: "<b>Persistent.</b> Merges with adjacent Sticky Rice in hand." },
+{ name: "Sticky Rice Ball", rarity: "Common", group: "Starch", energy: 1, value: 2, time: 1, desc: "<b>Persistent.</b> Has <b>+1 Stack</b> for each Sticky Rice inside." },
+{ name: "Judough", rarity: "Common", group: "Starch", energy: 1, value: 2, time: 0, desc: "Toss all ingredients on this cooktop to the next one." },
+{ name: "Deep Oar Fish", rarity: "Common", group: "Seafood", energy: 1, value: 3, time: 0, desc: "<b>Raw: Heavy.</b> <b>Simmer:</b> Lose <b>Heavy</b> and gain +1 value." },
+{ name: "Chest Nut", rarity: "Common", group: "Fruit and Nuts", energy: 1, value: 3, time: 1, desc: "When served, leave behind a random <b>Conjured</b> 2-Cost ingredient." },
+{ name: "Nightcap Mushroom", rarity: "Common", group: "Vegetable", energy: 1, value: 3, time: 1, desc: "-2 cook value at day. +2 cook value at night." },
+{ name: "Box of Mystery Seeds", rarity: "Common", group: "Vegetable", energy: 1, value: 3, time: 1, desc: "On play, randomly gain +2 value, <b>Impress All 1</b>, or <b>+2 Chill</b> for today." },
+{ name: "Hot Potato Hashbrown", rarity: "Common", group: "Starch", energy: 1, value: 3, time: 1, desc: "If you <b>Burned</b> a card this turn, +3 value." },
+{ name: "Sinful Cinnabar", rarity: "Common", group: "Starch", energy: 1, value: 4, time: 2, desc: "<b>Burn</b> a <b>Curse</b> in your deck to gain +2 value." },
+{ name: "Cinnamon Swirlpool", rarity: "Common", group: "Dairy", energy: 1, value: 4, time: 1, desc: "<b>Garnish</b>. Move all topmost ingredients from other cooktops into this one." },
+{ name: "Mobster Lobster", rarity: "Common", group: "Seafood", energy: 1, value: 4, time: 2, desc: "<b>x1 Stack</b> and <b>1 Tough</b> for each 30 gold you started the turn with." },
+{ name: "Basilisk Leaves", rarity: "Common", group: "Vegetable", energy: 0, value: 5, time: 0, desc: "<b>Garnish</b>. <b>Cursed: Rock</b>." },
+{ name: "Platterpus", rarity: "Common", group: "Meat", energy: 1, value: 5, time: 2, desc: "Shuffle the <b>Monster Platter</b> into your deck. If already done, give it a random upgrade instead." },
+{ name: "Don's Left Hand", rarity: "Common", group: "Meat", energy: 1, value: 7, time: 1, desc: "Must be played on the left cooktop." },
+{ name: "Don's Right Hand", rarity: "Common", group: "Meat", energy: 1, value: 7, time: 1, desc: "Must be played on the right cooktop." },
+{ name: "Squash", rarity: "Common", group: "Fruits and Nuts", energy: 1, value: 6, time: 0, desc: "Destroy all ingredients underneath until you hit a <b>Heavy</b> one." },
+{ name: "Manticore Mascarpone", rarity: "Common", group: "Dairy", energy: 1, value: 7, time: 1, desc: "Give a random customer <b>+4 Hunger.</b>" },
+{ name: "Roc Breast", rarity: "Common", group: "Meat", energy: 1, value: 13, time: 3, desc: "" },
+{ name: "Grave Moss Flakes", rarity: "Common", group: "Vegetable", energy: 1, value: 0, time: 0, desc: "<b>Garnish.</b> Each turn at night, +2 value." },
+{ name: "Wall Nut", rarity: "Common", group: "Fruit and Nuts", energy: 2, value: 6, time: 1, desc: "<b>Heavy. 6 Tough</b>" },
+{ name: "Roque Fort Cheese", rarity: "Common", group: "Dairy", energy: 2, value: 4, time: 1, desc: "<b>4 Tough. Ready to Serve: 4 Tough.</b>" },
+{ name: "Samurai-Cut Sashimi", rarity: "Common", group: "Seafood", energy: 2, value: 4, time: 0, desc: "<b>Impress All 1</b>" },
+{ name: "Watch Gourd", rarity: "Common", group: "Fruit and Nuts", energy: 2, value: 4, time: 1, desc: "<b>Heavy. 2x Pack.</b>" },
+{ name: "Siren Slice", rarity: "Common", group: "Seafood", energy: 2, value: 7, time: 1, desc: "<b>Tempt All 1</b>" },
+{ name: "Selkie Blubber", rarity: "Common", group: "Seafood", energy: 2, value: 4, time: 0, desc: "<b><b>2 Chill. Simmer:</b> Gain <b>2 Chill</b> more.</b>" },
+{ name: "Catch of the Day", rarity: "Common", group: "Seafood", energy: 2, value: 8, time: 1, desc: "Random bonus depending on what day it is." },
+{ name: "Cauldron Calzone", rarity: "Common", group: "Vegetable", energy: 2, value: 9, time: 1, desc: "<b>Heavy. Silence Hand.</b>" },
+{ name: "Ogre Aubergine", rarity: "Common", group: "Vegetable", energy: 2, value: 10, time: 2, desc: "<b>Heavy.</b> If there's a customer with 30 or more <b>Hunger</b>, gain +15 value." },
+{ name: "Heartbeet", rarity: "Common", group: "Vegetable", energy: 2, value: 18, time: 3, desc: "On play, -1 cooktime for today." },
+{ name: "Platterpie", rarity: "Common", group: "Starch", energy: 2, value: 5, time: 1, desc: "Shuffle the <b>Monster Platter</b> into your deck. If already done, give it -1 energy instead." },
+{ name: "Platterplate", rarity: "Common", group: "Starch", energy: 0, value: 2, time: 1, desc: "Shuffle the <b>Monster Platter</b> into your deck. If already done, draw it instead." },
+{ name: "Platterpepper", rarity: "Common", group: "Vegetable", energy: 0, value: 1, time: 0, desc: "<b>Garnish.</b> Shuffle the <b>Monster Platter</b> into your deck. If already done, give it +3 value instead." },
+
+// --- RARE ---
+{ name: "Than-Os", rarity: "Rare", group: "Fruit and Nuts", energy: 0, value: 2, time: 0, desc: "Split ingredients on all cooktops until their values are perfectly balanced." },
+{ name: "Cursed Cilantro", rarity: "Rare", group: "Vegetable", energy: 0, value: 3, time: 0, desc: "<b>Garnish.</b> (unless you're holding a <b>Curse)</b>" },
+{ name: "Leftover Rice", rarity: "Rare", group: "Starch", energy: 0, value: 2, time: 1, desc: "On play, -1 value. (<b>Burns</b> at 0)" },
+{ name: "Nekomata's Tuna", rarity: "Rare", group: "Seafood", energy: 0, value: 4, time: 0, desc: "Invite a 4-Health cat customer on a spare seat (he doesn't tip)." },
+{ name: "Daredeviled Eggs", rarity: "Rare", group: "Dairy", energy: 0, value: 5, time: 0, desc: "Your next ingredient costs <b>Stress</b> instead. <b>Burn.</b>" },
+{ name: "Crystal Jelly", rarity: "Rare", group: "Dairy", energy: 0, value: 6, time: 0, desc: "Costs (1) more each time you take <b>Stress.</b>" },
+{ name: "Ice'em Coffee", rarity: "Rare", group: "Dairy", energy: 0, value: 1, time: 0, desc: "<b>Energize 1. Silence Hand</b>" },
+{ name: "Dimensional Doughnut", rarity: "Rare", group: "Starch", energy: 0, value: 6, time: 2, desc: "<b>End Turn:</b> If this is not on a cooktop, travel to a random one (wherever it is)." },
+{ 
+  name: "Fortune Cracker", 
+  rarity: "Rare", 
+  group: "Starch", 
+  energy: 1, 
+  value: 0, 
+  time: 0, 
+  desc: `<div style="text-align:center; background: #1c1c1e; padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+            <div style="color: #8e8e93; letter-spacing: 15px;">▼▼</div>
+            <div style="margin: 5px 0;">[Draw]: [0]</div>
+            <div style="margin: 5px 0;">[Energize]: [1]</div>
+            <div style="margin: 5px 0;">[Discard]: [2]</div>
+            <div style="color: #8e8e93; letter-spacing: 15px;">▲▲</div>
+         </div>
+         <p style="text-align:center; margin-top: 10px;">Spin the wheel! Get all 3 options!</p>` 
+},
+{ name: "Eclairvoyant", rarity: "Rare", group: "Dairy", energy: 1, value: 0, time: 0, desc: "Draw 1 and gain +1 value today. Repeat if you drew a <b>Curse.</b>" },
+{ name: "Ancient Anglerfish", rarity: "Rare", group: "Seafood", energy: 1, value: 2, time: 2, desc: "<b>Draw 4</b>. <b>Simmer: Discard 1 </b>." },
+{ name: "Mermaid's Tears", rarity: "Rare", group: "Seafood", energy: 1, value: 4, time: 1, desc: "Gain +1 value for each extra card you drew this turn." },
+{ name: "Aloe Vera", rarity: "Rare", group: "Vegetable", energy: 1, value: 3, time: 1, desc: "If you took <b>Stress</b> this turn, gain <b>6 Tough</b>." },
+{ name: "Ouroboros Onion Rings", rarity: "Rare", group: "Starch", energy: 1, value: 3, time: 1, desc: "You always have a copy of this in your hand." },
+{ name: "Matcha Offering", rarity: "Rare", group: "Vegetable", energy: 1, value: 3, time: 0, desc: "On play, gain <b>Stacks</b> to match the total number of <b>Impressed</b> stacks. " },
+{ name: "Yin Koi", rarity: "Rare", group: "Seafood", energy: 1, value: 3, time: 1, desc: "Has <b>+1 Pack</b> for every odd-value dish." },
+{ name: "Yang Koi", rarity: "Rare", group: "Seafood", energy: 0, value: 8, time: 4, desc: "Has -1 cook time for every even-value dish." },
+{ name: "Hivemind Honey", rarity: "Rare", group: "Fruit and Nuts", energy: 1, value: 3, time: 1, desc: "Shares enchantments with all other Hivemind Honeys in hand and deck." },
+{ name: "Tetris Tofu", rarity: "Rare", group: "Vegetable", energy: 1, value: 3, time: 1, desc: "If placed: Left - <b>2 Spicy</b>; Middle - <b>2 Chilled</b>; Right - <b>2 Tough</b>." },
+{ name: "Platter Plantain Split", rarity: "Rare", group: "Fruit and Nuts", energy: 1, value: 3, time: 1, desc: "<b>2 Stack</b>. Shuffle the <b>Monster Platter</b> into your deck. If already done, give it <b>+1 Stack</b> instead." },
+{ name: "Minotaur Steak", rarity: "Rare", group: "Meat", energy: 1, value: 4, time: 1, desc: "<b>Popular Demand.</b> Once this has been played on all 3 cooktops, gain +9 value." },
+{ name: "Boomerang Bagel", rarity: "Rare", group: "Starch", energy: 1, value: 5, time: 1, desc: "<b>Tempt All 1</b>. When you play a card, return this from the cooktop to your hand." },
+{ name: "Shadow-shaded Tea", rarity: "Rare", group: "Vegetable", energy: 1, value: 5, time: 1, desc: "<b>Ethereal.</b> If this disappears, give all ingredients in hand +3 value." },
+{ name: "Wraith Wafer", rarity: "Rare", group: "Dairy", energy: 1, value: 5, time: 0, desc: "<b>Ethereal.</b> Disappears all <b>Curses</b> with it. " },
+{ name: "Pomegrenate", rarity: "Rare", group: "Fruit and Nuts", energy: 1, value: 6, time: 0, desc: "<b>Tempt All 1.</b>. Give a random customer <b>+6 Hunger.</b>" },
+{ name: "Hitman Ham", rarity: "Rare", group: "Meat", energy: 1, value: 8, time: 1, desc: "Give adjacent dishes -2 value. " },
+{ name: "Ol' Salty", rarity: "Rare", group: "Meat", energy: 1, value: 10, time: 1, desc: "Can only be played if you hold no other cards." },
+{ name: "Frost Wyrm Nuggets", rarity: "Rare", group: "Meat", energy: 2, value: 3, time: 1, desc: "<b>3 Chill. 2 Tough</b>"},
+{ name: "Monk's Wine", rarity: "Rare", group: "Fruit and Nuts", energy: 1, value: 10, time: 3, desc: "Draw 2. Randomize all ingredient costs in your hand from 0-3." },
+{ name: "Loremaster Leek", rarity: "Rare", group: "Vegetable", energy: 2, value: 2, time: 0, desc: "Has +1 value for each unique ingredient in your deck." },
+{ name: "Wizard Omelette", rarity: "Rare", group: "Dairy", energy: 2, value: 6, time: 1, desc: "When the doors close, automatically cook this on a random cooktop." },
+{ name: "Red Sea Cleaver", rarity: "Rare", group: "Tool", energy: 1, desc: "Remove the centre cooktop dish. Split half its value onto each other cooktop." },
+{ name: "Pufferfish", rarity: "Rare", group: "Seafood", energy: 2, value: 9, time: 0, desc: "<b>Raw: Stress 2.</b>" },
+{ name: "Lava Chocolate", rarity: "Rare", group: "Dairy", energy: 2, value: 9, time: 1, desc: "If this is in your hand at the end of the turn, <b>Burn</b> the other cards." },
+{ name: "Beholder Eyescream", rarity: "Rare", group: "Dairy", energy: 2, value: 9, time: 2, desc: "At night, <b>6 Chill</b>." },
+{ name: "Turkraken", rarity: "Rare", group: "Meat", energy: 2, value: 11, time: 1, desc: "When added to your deck, also add a random Meat and Seafood ingredient." },
+{ name: "Oni Oxtail", rarity: "Rare", group: "Meat", energy: 2, value: 11, time: 1, desc: "<b>Heavy.</b> Always targets the highest-value dish." },
+{ name: "Elderberry", rarity: "Rare", group: "Fruit and Nuts", energy: 2, value: 12, time: 1, desc: "End the turn." },
+{ name: "Titan Jerky", rarity: "Rare", group: "Meat", energy: 2, value: 14, time: 2, desc: "<b>Fireproof. Persistent. Heavy.</b> Can't be reduced, discarded, or disappeared." },
+{ name: "The Doner", rarity: "Rare", group: "Meat", energy: 2, value: 14, time: 2, desc: "<b>Impress All 2. Silence Hand.</b> Give adjacent dishes +2 value." },
+{ name: "Work, Peon!", rarity: "Rare", group: "Tool", energy: 1,  desc: "Choose a dish. It is immediately <b>Ready to Serve</b>"},
+{ name: "Bonsai Sakura", rarity: "Rare", group: "Vegetable", energy: 3, value: 6, time: 1, desc: "Choose three times - <b>+1 Pack; Impress All 1;</b> or <b>2 Chill</b>." },
+{ name: "Winter Warmelon", rarity: "Rare", group: "Fruits and Nuts", energy: 4, value: 12, time: 0, desc: "Costs (1) less for each stack of <b>Chill</b>." },
+
+
+
+
+// --- EPIC ---
+{ name: "Razor Clam", rarity: "Epic", group: "Seafood", energy: 1, value: 0, time: 1, desc: "<b>5 Tough. Ready to Serve</b>: Convert your excess <b>Tough</b> into value." },
+{ name: "Victoria Sponge", rarity: "Epic", group: "Fruit and Nuts", energy: 0, value: 0, time: 0, desc: "When another ingredient in hand increases value, this increases by that much too." },
+{ name: "Godmother's Gouda", rarity: "Epic", group: "Dairy", energy: 0, value: 3, time: 0, desc: "If you have at least <b>10 Tough, Burn</b> this and get a Wish." },
+{ name: "Genie Lamp Stove", rarity: "Epic", group: "Tool", energy: 1, desc: "Get a card you've never won with before. If there aren't any, <b>Choose ANY Card.</b>" },
+{ name: "Kitsune Veil Veal", rarity: "Epic", group: "Meat", energy: 1, value: 1, time: 1, desc: "Always a copy of the last ingredient you played this turn." },
+{ name: "Dragon-Transforming Carp", rarity: "Epic", group: "Seafood", energy: 1, value: 1, time: 1, desc: "<b>Persistent</b>. Transforms after 3 days." },
+{ name: "Dragon Scale", rarity: "Epic", group: "Seafood", energy: 1, value: 10, time: 1, desc: "+5 value for each time you played a Dragon-Transforming Carp this run." },
+{ name: "Pure Lotus", rarity: "Epic", group: "Vegetable", energy: 1, value: 1, time: 2, desc: "Replace all <b>Curses</b> in hand and deck with random ingredients. They cost (1) less. <b>Burn.</b>" },
+{ name: "Newt's Tail", rarity: "Epic", group: "Meat", energy: 1, value: 4, time: 2, desc: "Heal all damage taken this turn." },
+{ name: "Horse Steed Radish", rarity: "Epic", group: "Vegetable", energy: 1, value: 4, time: 1, desc: "All topmost ingredients move right. If they can't, give them +4 value instead." },
+{ name: "Mineapple", rarity: "Epic", group: "Fruit and Nuts", energy: 1, value: 4, time: 1, desc: "<b>Light.</b> When a new customer arrives opposite this, <b>Tempt All 2.</b>" },
+{ name: "Ginjabread", rarity: "Epic", group: "Starch", energy: 1, value: 7, time: 2, desc: "The last customer today <b>-3 Hunger.</b>" },
+{ name: "Abrapaprika", rarity: "Epic", group: "Vegetable", energy: 1, value: 9, time: 2, desc: "Your deck ingredients disappear. <b>Ready to Serve:</b> Return them with +4 value." },
+{ name: "Raging Harpy Skewers", rarity: "Epic", group: "Meat", energy: 1, value: 10, time: 1, desc: "<b>Popular Demand.</b> When drawn, give a random customer <b>+5 Impatience.</b>" },
+{ name: "Happy Hour Ambrosia", rarity: "Epic", group: "Dairy", energy: 1, value: 4, time: 1, desc: "On Turn 5, gain <b>Tempt All 1</b> and <b>Popular Demand.</b> (<b>Tempt</b> to speed up by 1 turn)." },
+{ name: "Pegasus Cloud Softserve", rarity: "Epic", group: "Dairy", energy: 2, value: 3, time: 1, desc: "Prevent the next two instances of damage you take. <b>Burn</b>" },
+{ name: "Save-The-Date Fruit", rarity: "Epic", group: "Fruit and Nuts", energy: 2, value: 0, time: 2, desc: "<b>Unique. One Use</b>. Remember the dishes on all cooktops. <b>Ready to Serve:</b> Bring them back (minus this)." },
+{ name: "Spicy Cyclops Chop", rarity: "Epic", group: "Meat", energy: 2, value: 8, time: 1, desc: "If your deck has no other <b>Spicy</b> ingredients, gain <b>+6 Spicy.</b>" },
+{ name: "Chilled Cyclops Chop", rarity: "Epic", group: "Meat", energy: 2, value: 8, time: 1, desc: "If your deck has no other <b>Chilled</b> ingredients, gain <b>+6 Chilled</b>." },
+{ name: "Zingy Cyclops Chop", rarity: "Epic", group: "Meat", energy: 2, value: 8, time: 1, desc: "If your deck has no other <b>Zingy</b> ingredient, gain <b>3 Zingy</b>." },
+{ name: "Buddha's Hand", rarity: "Epic", group: "Fruit and Nuts", energy: 2, value: 9, time: 1, desc: "Once you've drawn 5 <b>Curses</b>, gain <b>5x Pack</b>. Resets on play." },
+{ name: "Lichbane", rarity: "Epic", group: "Meat", energy: 2, value: 14, time: 2, desc: "<b>Unique</b>. Start the day with all other ingredients <b>Burned</b>. At night, return them with -1 energy." },
+{ name: "Dopplebangers and Mash", rarity: "Epic", group: "Meat", energy: 3, value: 5, time: 1, desc: "Copy the value of a ready dish." },
+{ name: "Tarrasque Heart", rarity: "Epic", group: "Meat", energy: 3, value: 7, time: 1, desc: "<b>Unique. </b> When served, put a copy of this on the cooktop." },
+{ name: "Giant Octopus Tako", rarity: "Epic", group: "Seafood", energy: 3, value: 8, time: 1, desc: "<b>Heavy.</b> Place 8 other ingredients from your deck onto random cooktops. <b>Burn.</b>" },
+{ name: "Bomb Appetit", rarity: "Epic", group: "Meat", energy: 3, value: 10, time: 3, desc: "<b>Ready to Serve: Satisfy All 10.</b>" },
+{ name: "The Codfather", rarity: "Epic", group: "Seafood", energy: 3, value: 10, time: 0, desc: "<b>Unique.</b> Fulfills ALL desires. Customers can't refuse." },
+{ name: "Kaiju Head", rarity: "Epic", group: "Seafood", energy: 3, value: 15, time: 1, desc: "<b>2 Tough. Impress All 2.</b> If your deck has another Kaiju part, merge them into Kaiju, Reborn" },
+{ name: "Kaiju Belly", rarity: "Epic", group: "Seafood", energy: 3, value: 15, time: 1, desc: "<b>2 Tough. Tempt All 2.</b> If your deck has another Kaiju part, merge them into Kaiju, Reborn." },
+{ name: "Kaiju Tail", rarity: "Epic", group: "Seafood", energy: 3, value: 15, time: 1, desc: "<b>2 Tough. Heavy. 3 Zingy. </b> If your deck has another Kaiju part, merge them into Kaiju, Reborn." },
+{ name: "Kaiju, Reborn", rarity: "Epic", group: "Seafood", energy: 3, value: 12, time: 1, desc: "Has the combined stats and keywords of all your Kaiju parts." },
+{ name: "Potbelly", rarity: "Epic", group: "Meat", energy: 3, value: 13, time: 1, desc: "Consumes the first card you buy each day. Gain its value permanently." },
+{ name: "Cookthulu Calamari", rarity: "Epic", group: "Seafood", energy: 3, value: 17, time: 1, desc: "Take an extra turn where Cookthulhu controls you." },
+{ name: "Portalbello", rarity: "Epic", group: "Vegetable", energy: 1, value: 10, time: 1, desc: "Replace ingredients on all cooktops with another player's that also played Portalbello before.." },
+{ name: "Spaghetti Monster", rarity: "Epic", group: "Starch", energy: 0, value: 13, time: 13, desc: "Randomly jumble ALL numbers on screen." },
+{ name: "Wagyu Behemoth", rarity: "Epic", group: "Meat", energy: 4, value: 11, time: 1, desc: "<b>3x Pack</b>" },
+{ name: "Monster Platter", rarity: "Epic", group: "Meat", energy: 3, value: 20, time: 1, desc: "<b>Unique.</b> Shuffled in by Platter ingredients." },
+
+        ];
+
+       function filterData() {
+    const search = document.getElementById('filterSearch').value.toLowerCase();
+    const rarity = document.getElementById('filterRarity').value;
+    const group = document.getElementById('filterGroup').value;
+    const energy = document.getElementById('filterEnergy').value;
+    const mechanic = document.getElementById('filterMechanic').value.toLowerCase();
+
+    const filtered = database.filter(card => {
+        const cardName = card.name.toLowerCase();
+        const cardDesc = (card.desc || "").toLowerCase();
+        
+        const matchSearch = cardName.includes(search);
+        const matchRarity = rarity === "All" || card.rarity === rarity;
+        const matchGroup = group === "All" || card.group === group;
+        const matchEnergy = !energy || card.energy <= parseInt(energy);
+        
+       // Mechanic Logic
+       // Mechanic Logic
+let matchMechanic = true;
+if (mechanic !== "all") {
+    if (mechanic === "energize") {
+        matchMechanic = cardDesc.includes("energize") || cardDesc.includes("energy");
+    } else if (mechanic === "transform") {
+        matchMechanic = cardDesc.includes("transform") || cardDesc.includes("merge");
+    } else if (mechanic === "hunger") {
+        matchMechanic = cardDesc.includes("hunger") || cardDesc.includes("satisfy");
+    } else if (mechanic === "conjure") {
+        matchMechanic = cardDesc.includes("conjure");
+    } else if (mechanic === "chill") {
+        matchMechanic = cardDesc.includes("chill");
+    } else if (mechanic === "move") { 
+        // Catching all the movement-style words here!
+        matchMechanic = cardDesc.includes("move") || 
+                        cardDesc.includes("push") || 
+                        cardDesc.includes("pull") || 
+                        cardDesc.includes("split") || 
+                        cardDesc.includes("toss");
+    } else {
+        matchMechanic = cardDesc.includes(mechanic) || cardName.includes(mechanic);
+    }       
+        }
+
+        return matchSearch && matchRarity && matchGroup && matchEnergy && matchMechanic;
+    });
+    renderCards(filtered);
+}
+
+       function resetFilters() {
+    document.getElementById('filterSearch').value = "";
+    document.getElementById('filterRarity').value = "All";
+    document.getElementById('filterGroup').value = "All";
+    document.getElementById('filterEnergy').value = "";
+    document.getElementById('filterMechanic').value = "All"; // Add this line!
+    renderCards(database);
+}
+
+        function renderCards(data) {
+            const grid = document.getElementById('mainGrid');
+            grid.innerHTML = "";
+            ["Common", "Rare", "Epic"].forEach(r => {
+                const groupData = data.filter(c => c.rarity === r);
+                if (groupData.length > 0) {
+                    const h = document.createElement('div');
+                    h.className = 'rarity-header';
+                    h.innerText = r;
+                    grid.appendChild(h);
+                    groupData.forEach(card => {
+                        const div = document.createElement('div');
+                        div.className = `card ${card.rarity}`;
+                        div.innerHTML = `
+                            <div class="card-type-bar"></div>
+                            <div class="card-content">
+                                <div class="card-header">
+                                    <span class="card-title">${card.name}</span>
+                                    <div class="energy-circle">${card.energy}</div>
+                                </div>
+                                <span class="food-tag">${card.group}</span>
+                                <div class="description">${card.desc || "..."}</div>
+                                <div class="stats-footer">
+                                    <div class="stat-box"><span class="stat-label">Value</span><span class="stat-value">${card.value}</span></div>
+                                    <div class="stat-box"><span class="stat-label">Time</span><span class="stat-value">${card.time}s</span></div>
+                                </div>
+                            </div>
+                        `;
+                        grid.appendChild(div);
+                    });
+                }
+            });
+        }
+        renderCards(database);
+    </script>
+</body>
+</html>
