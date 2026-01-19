@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frostivus's Full Master List (last updated 13/1/26) </title>
+    <title>Frostivus's Full Master List (last updated 5/1/26) </title>
     <style>
         :root {
             --common: #b2bec3;
@@ -230,6 +230,7 @@
 { name: "Sticky Rice Ball", rarity: "Common", group: "Starch", energy: 1, value: 2, time: 1, desc: "<b>Persistent.</b> Has <b>+1 Stack</b> for each Sticky Rice inside." },
 { name: "Judough", rarity: "Common", group: "Starch", energy: 1, value: 2, time: 0, desc: "Toss all ingredients on this cooktop to the next one." },
 { name: "Deep Oar Fish", rarity: "Common", group: "Seafood", energy: 1, value: 3, time: 0, desc: "<b>Raw: Heavy.</b> <b>Simmer:</b> Lose <b>Heavy</b> and gain +1 value." },
+{ name: "Cardammon Combo", rarity: "Common", group: "Fruit and Nuts", energy: 1, value: 3, time: 0, desc: "If you played another ingredient this turn, gain +1 energy." },
 { name: "Chest Nut", rarity: "Common", group: "Fruit and Nuts", energy: 1, value: 3, time: 1, desc: "When served, leave behind a random <b>Conjured</b> 2-Cost ingredient." },
 { name: "Nightcap Mushroom", rarity: "Common", group: "Vegetable", energy: 1, value: 3, time: 1, desc: "-2 cook value at day. +2 cook value at night." },
 { name: "Box of Mystery Seeds", rarity: "Common", group: "Vegetable", energy: 1, value: 3, time: 1, desc: "On play, randomly gain +2 value, <b>Impress All 1</b>, or <b>+2 Chill</b> for today." },
@@ -325,9 +326,17 @@
 
 // --- EPIC ---
 { name: "Razor Clam", rarity: "Epic", group: "Seafood", energy: 1, value: 0, time: 1, desc: "<b>5 Tough. Ready to Serve</b>: Convert your excess <b>Tough</b> into value." },
+{ name: "Blackjackfruit", rarity: "Epic", group: "Fruit and Nuts", energy: 1, value: 0, time: 0, desc: "Draw 1 (Repeatable). When your hand's total value exceeds 21, discard all and stop this effect." },
+{ name: "Build-A-Broth", rarity: "Epic", group: "None", energy: 1, value: 0, time: 0, desc: "<b>Persistent</b>. Choose One - Add a new effect to this ingredient; or Play it. <br><br><i>(+8 value, +6 <b>Spicy, +5 Chill, +3 Zingy, +1 Pack, Impress All 2, Tempt All 2,</b> +6 value and <b>Heavy</b>)</i>" },
 { name: "Victoria Sponge", rarity: "Epic", group: "Fruit and Nuts", energy: 0, value: 0, time: 0, desc: "When another ingredient in hand increases value, this increases by that much too." },
+{ name: "Wooden Ear", rarity: "Epic", group: "Fruit and Nuts", energy: 1, value: 0, time: 0, desc: "Play an ingredient sound effect. Choose the right one from 3 options to get it for free." },
 { name: "Godmother's Gouda", rarity: "Epic", group: "Dairy", energy: 0, value: 3, time: 0, desc: "If you have at least <b>10 Tough, Burn</b> this and get a Wish." },
 { name: "Genie Lamp Stove", rarity: "Epic", group: "Tool", energy: 1, desc: "Get a card you've never won with before. If there aren't any, <b>Choose ANY Card.</b>" },
+{ name: "Chocolate Iceberg Cream", rarity: "Epic", group: "Dairy", energy: 1, value: 0, time: 0, desc: "<b>Comes in three flavours!</b> <i>(when bought or drawn, get the other two)</i>. Has <b>Tempt All 1</b> for each Iceberg Cream played this turn."   },
+{ name: "Vanilla Iceberg Cream", rarity: "Epic", group: "Dairy", energy: 1, value: 0, time: 0, desc: "<b>Comes in three flavours!</b> Has +3 value for each Iceberg Cream played this turn." },
+{ name: "Caramel Iceberg Cream", rarity: "Epic", group: "Dairy", energy: 1, value: 0, time: 0, desc: "<b>Comes in three flavours!</b> Has <b>1 Chill</b> for each Iceberg Cream played this turn." },
+{ name: "Sesame Iceberg Cream", rarity: "Epic", group: "Dairy", energy: 1, value: 0, time: 0, desc: "<b>Comes in three flavours!</b> Has <b>2 Tough</b> for each Iceberg Cream played this turn." },
+{ name: "Strawberry Iceberg Cream", rarity: "Epic", group: "Dairy", energy: 1, value: 0, time: 0, desc: "<b>Comes in three flavours!</b> Has Draw 1 for each Iceberg Cream played this turn." },
 { name: "Kitsune Veil Veal", rarity: "Epic", group: "Meat", energy: 1, value: 1, time: 1, desc: "Always a copy of the last ingredient you played this turn." },
 { name: "Dragon-Transforming Carp", rarity: "Epic", group: "Seafood", energy: 1, value: 1, time: 1, desc: "<b>Persistent</b>. Transforms after 3 days." },
 { name: "Dragon Scale", rarity: "Epic", group: "Seafood", energy: 1, value: 10, time: 1, desc: "+5 value for each time you played a Dragon-Transforming Carp this run." },
@@ -340,13 +349,14 @@
 { name: "Raging Harpy Skewers", rarity: "Epic", group: "Meat", energy: 1, value: 10, time: 1, desc: "<b>Popular Demand.</b> When drawn, give a random customer <b>+5 Impatience.</b>" },
 { name: "Happy Hour Ambrosia", rarity: "Epic", group: "Dairy", energy: 1, value: 4, time: 1, desc: "On Turn 5, gain <b>Tempt All 1</b> and <b>Popular Demand.</b> (<b>Tempt</b> to speed up by 1 turn)." },
 { name: "Pegasus Cloud Softserve", rarity: "Epic", group: "Dairy", energy: 2, value: 3, time: 1, desc: "Prevent the next two instances of damage you take. <b>Burn</b>" },
-{ name: "Save-The-Date Fruit", rarity: "Epic", group: "Fruit and Nuts", energy: 2, value: 0, time: 2, desc: "<b>Unique. One Use</b>. Remember the dishes on all cooktops. <b>Ready to Serve:</b> Bring them back (minus this)." },
+{ name: "Save-The-Date Fruit", rarity: "Epic", group: "Fruit and Nuts", energy: 2, value: 0, time: 2, desc: "<b>Unique. Burn</b>. Remember the dishes on all cooktops. <b>Ready to Serve:</b> Bring them back (minus this)." },
 { name: "Spicy Cyclops Chop", rarity: "Epic", group: "Meat", energy: 2, value: 8, time: 1, desc: "If your deck has no other <b>Spicy</b> ingredients, gain <b>+6 Spicy.</b>" },
 { name: "Chilled Cyclops Chop", rarity: "Epic", group: "Meat", energy: 2, value: 8, time: 1, desc: "If your deck has no other <b>Chilled</b> ingredients, gain <b>+6 Chilled</b>." },
 { name: "Zingy Cyclops Chop", rarity: "Epic", group: "Meat", energy: 2, value: 8, time: 1, desc: "If your deck has no other <b>Zingy</b> ingredient, gain <b>3 Zingy</b>." },
 { name: "Buddha's Hand", rarity: "Epic", group: "Fruit and Nuts", energy: 2, value: 9, time: 1, desc: "Once you've drawn 5 <b>Curses</b>, gain <b>5x Pack</b>. Resets on play." },
 { name: "Lichbane", rarity: "Epic", group: "Meat", energy: 2, value: 14, time: 2, desc: "<b>Unique</b>. Start the day with all other ingredients <b>Burned</b>. At night, return them with -1 energy." },
-{ name: "Dopplebangers and Mash", rarity: "Epic", group: "Meat", energy: 3, value: 5, time: 1, desc: "Copy the value of a ready dish." },
+{ name: "Dopplebangers and Mash", rarity: "Epic", group: "Meat", energy: 2, value: 5, time: 2, desc: "Copy the value of a dish with 2 cooktime." },
+{ name: "Soup of Everything", rarity: "Epic", group: "None", energy: 3, value: 0, time: 0, desc: "<b>Persistent</b>. When you play an ingredient while holding this, randomly gain one of its effects."},
 { name: "Tarrasque Heart", rarity: "Epic", group: "Meat", energy: 3, value: 7, time: 1, desc: "<b>Unique. </b> When served, put a copy of this on the cooktop." },
 { name: "Giant Octopus Tako", rarity: "Epic", group: "Seafood", energy: 3, value: 8, time: 1, desc: "<b>Heavy.</b> Place 8 other ingredients from your deck onto random cooktops. <b>Burn.</b>" },
 { name: "Bomb Appetit", rarity: "Epic", group: "Meat", energy: 3, value: 10, time: 3, desc: "<b>Ready to Serve: Satisfy All 10.</b>" },
@@ -457,4 +467,3 @@ if (mechanic !== "all") {
     </script>
 </body>
 </html>
-
